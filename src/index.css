@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Mona Sans', system-ui, sans-serif;
+
+  /* Page */
+  --color-ink: #212121;
+  --color-brand: #5edcf6;
+  --color-brand-dark: #38cdec;
+
+  /* Dashboard */
+  --color-cyan: #00d2ff;
+  --color-navy: #04145c;
+  --color-ice: #e0f8fe;
+  --color-dash: #222b2f;
+  --color-muted: #606465;
+  --color-line: #e6e8ea;
+  --color-panel: #fbfbfc;
+
+  --shadow-soft: 0 8px 28px rgb(4 20 92 / 0.1);
+  --shadow-panel: 0 20px 60px rgb(4 20 92 / 0.12);
+
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-pop: pop 0.18s ease-out;
+  --animate-drawer: drawer 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+  @keyframes drawer {
+    from { opacity: 0; transform: translateX(24px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scrollbar-width: none; } /* page scrollbar hidden, scrolling still works */
+  html::-webkit-scrollbar { display: none; }
+  body { color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
+}
+
+/* Hero background: the color sweeps in from the left and right edges and meets in the middle */
+@property --sweep {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+@keyframes sweep {
+  from { --sweep: -25%; }
+}
+.hero-bg, .loader-bg {
+  background: linear-gradient(180deg, #fff 20%, #aeedfa 68%, #fff);
+  mask-image:
+    linear-gradient(90deg, #000 var(--sweep), transparent calc(var(--sweep) + 25%)),
+    linear-gradient(270deg, #000 var(--sweep), transparent calc(var(--sweep) + 25%));
+}
+.hero-bg { animation: sweep 1.5s cubic-bezier(0.45, 0, 0.2, 1) backwards; }
+
+/* Loading screen: each step is `duration easing start` */
+.loader { animation: loader-lift 1.15s cubic-bezier(0.6, 0, 0.3, 1) 1.6s forwards; }
+.page-up { animation: page-up 1.15s cubic-bezier(0.6, 0, 0.3, 1) 1.6s backwards; } /* the real page follows the sheet up */
+.loader-bg {
+  animation:
+    fade 0.25s ease backwards,
+    sweep-out 0.65s cubic-bezier(0.5, 0, 0.3, 1) 1.15s forwards;
+}
+.loader-logo {
+  --h: clamp(34px, 5vw, 48px);
+  height: var(--h);
+  width: calc(var(--h) * 173 / 30);
+  animation:
+    icon-in 0.45s cubic-bezier(0.34, 1.4, 0.5, 1) 0.1s backwards,
+    logo-open 0.6s cubic-bezier(0.6, 0, 0.15, 1) 0.6s backwards;
+}
+@keyframes logo-open {
+  from { width: calc(var(--h) * 45.5 / 30); }
+}
+@keyframes sweep-out {
+  to { --sweep: -25%; }
+}
+@keyframes loader-lift {
+  to { transform: translateY(-100%); }
+}
+@keyframes page-up {
+  from { transform: translateY(100vh); }
+}
+
+/* Client logo rows rolling in */
+.train {
+  overflow-x: clip;
+  padding-block: 40px; /* room for the card shadows */
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  transition: translate 2.4s cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+
+/* The dashboard comes up from below (its start time is set in Hero.jsx) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(280px); }
+}
+.rise { animation: rise 1.3s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
+
+/* The email form starts as just the arrow icon, then opens into the full pill */
+@keyframes icon-in {
+  from { opacity: 0; scale: 0.3; }
+}
+@keyframes pill-open {
+  from { width: 64px; padding-left: 4px; overflow: hidden; }
+  to { overflow: hidden; }
+}
+@keyframes button-open {
+  from { max-width: 52px; padding-inline: 6px; }
+  to { max-width: 210px; }
+}
+@keyframes circle-open {
+  from { width: 40px; margin-left: 0; background-color: var(--color-brand); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+.cta-pill {
+  animation:
+    icon-in 0.5s cubic-bezier(0.34, 1.4, 0.5, 1) var(--icon) backwards,
+    pill-open 0.9s cubic-bezier(0.6, 0, 0.15, 1) var(--pill) backwards;
+}
+.cta-button { animation: button-open 0.9s cubic-bezier(0.6, 0, 0.15, 1) var(--pill) backwards; }
+.cta-circle { animation: circle-open 0.9s ease var(--pill) backwards; }
+.cta-fade { animation: fade 0.5s ease calc(var(--pill) + 0.45s) backwards; }
+
+.no-scrollbar { scrollbar-width: none; }
+
+/* Same glass as the email field and dashboard frame */
+.glass {
+  border: 1px solid rgb(255 255 255 / 0.9);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.62), rgb(214 246 253 / 0.5));
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: var(--shadow-panel), inset 0 1px 0 white;
+}
+
+/* Underline that grows from the left on hover, focus, or while a dropdown is open */
+.grow-line {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+:is(a, button):is(:hover, :focus-visible, [aria-expanded='true']) > .grow-line { background-size: 100% 1.5px; }
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cfd6da transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .train { overflow-x: auto; }
+}
