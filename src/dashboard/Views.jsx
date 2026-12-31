@@ -1,7 +1,8 @@
 import Icon from '../components/Icon.jsx'
 import { LEADS, TOTAL_CONTACTS } from '../lib/leads.js'
 
-const Title = ({ children }) => <h3 className="text-[22px] leading-[26px] font-medium text-muted">{children}</h3>
+// The highlighted tab already shows where you are, so the name is only for screen readers.
+const Title = ({ children }) => <h3 className="sr-only">{children}</h3>
 const card = 'rounded-2xl border border-line bg-panel p-5'
 const primary = 'rounded-xl bg-navy px-5 py-2.5 text-sm font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#0a2188] hover:shadow-lg'
 
@@ -15,7 +16,7 @@ export function HomeView({ saved, onGo, onIndustry }) {
   return (
     <div className="flex-1">
       <Title>Home</Title>
-      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {stats.map(([label, value, icon, to]) => (
           <button key={label} type="button" onClick={() => onGo(to)} className={`${card} text-left transition hover:-translate-y-0.5 hover:border-cyan hover:shadow-lg`}>
             <span className="grid size-10 place-items-center rounded-full bg-ice"><Icon name={icon} /></span>
@@ -46,7 +47,7 @@ export function ListsView({ leads, onOpen, onRemove, onGo }) {
     <div className="flex min-h-0 flex-1 flex-col">
       <Title>Lists</Title>
       {leads.length === 0 ? (
-        <div className={`${card} mt-5 grid flex-1 place-items-center py-16 text-center`}>
+        <div className={`${card} grid flex-1 place-items-center py-16 text-center`}>
           <div>
             <span className="mx-auto grid size-14 place-items-center rounded-full bg-ice"><Icon name="star" size={24} /></span>
             <p className="mt-4 font-medium">No saved leads yet</p>
@@ -55,7 +56,7 @@ export function ListsView({ leads, onOpen, onRemove, onGo }) {
           </div>
         </div>
       ) : (
-        <ul className="thin-scroll mt-5 min-h-0 space-y-2 overflow-y-auto">
+        <ul className="thin-scroll min-h-0 space-y-2 overflow-y-auto">
           {leads.map((l) => (
             <li key={l.id} className="flex items-center gap-3 rounded-xl border border-line bg-panel p-3 text-sm transition-colors hover:border-cyan">
               <button type="button" onClick={() => onOpen(l)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
@@ -81,7 +82,7 @@ export function SettingsView({ settings, setSettings }) {
   return (
     <div className="flex-1">
       <Title>Setting</Title>
-      <div className={`${card} mt-5 divide-y divide-line !py-1`}>
+      <div className={`${card} divide-y divide-line !py-1`}>
         {OPTIONS.map(([key, label, text]) => (
           <div key={key} className="flex items-center justify-between gap-4 py-4">
             <div><p className="font-medium">{label}</p><p className="text-sm text-muted">{text}</p></div>

@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   AiMagicIcon, Analytics01Icon, ApiIcon, ArrowDown01Icon, ArrowExpand01Icon, ArrowUpRight01Icon, BookOpen01Icon,
-  Briefcase01Icon, Building03Icon, Building06Icon, Cancel01Icon, DashboardSquare01Icon, Database01Icon, Factory01Icon,
+  Briefcase01Icon, Building03Icon, Building06Icon, Cancel01Icon, DashboardSquare01Icon, Database01Icon, Factory01Icon, FilterHorizontalIcon,
   HashtagIcon, HelpCircleIcon, LeftToRightListBulletIcon, Link01Icon, Location01Icon, Mail01Icon, Mortarboard01Icon,
   PlugSocketIcon, Search01Icon, Settings01Icon, StarIcon, Tag01Icon, ToolsIcon, UnfoldMoreIcon, UserAdd01Icon,
   UserGroupIcon, UserSearch01Icon, UserSwitchIcon, WorkHistoryIcon,
@@ -25,12 +25,13 @@ const icons = {
   list: LeftToRightListBulletIcon,
   setting: Settings01Icon,
   briefcase: Briefcase01Icon,
-  industry: Factory01Icon,
+  industry: Factory01Icon, FilterHorizontalIcon,
   employees: UserGroupIcon,
   company: Building03Icon,
   location: Location01Icon,
   seniority: Analytics01Icon,
   keyword: Tag01Icon,
+  filter: FilterHorizontalIcon,
   hash: HashtagIcon,
   'job-change': UserSwitchIcon,
   'user-plus': UserAdd01Icon,
