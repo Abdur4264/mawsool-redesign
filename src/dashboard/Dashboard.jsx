@@ -53,15 +53,15 @@ export default function Dashboard({ compact }) {
 
   return (
     <div className={`relative flex text-dash ${compact ? 'flex-col' : 'h-full'}`}>
-      <aside className={`flex shrink-0 bg-ice ${compact ? 'items-center gap-3 overflow-x-auto p-3' : 'w-[220px] flex-col justify-between px-4 pt-7 pb-6'}`}>
+      <aside className={`flex shrink-0 bg-ice ${compact ? 'p-2 sm:p-3' : 'w-[220px] flex-col justify-between px-4 pt-7 pb-6'}`}>
         <div className={compact ? 'contents' : 'space-y-7'}>
           {!compact && <img src={logo} alt="Mawsool" className="ml-2 w-[140px]" />}
-          <div role="tablist" aria-label="Dashboard" aria-orientation={compact ? 'horizontal' : 'vertical'} className={`flex gap-2 ${compact ? '' : 'flex-col'}`}>
+          <div role="tablist" aria-label="Dashboard" aria-orientation={compact ? 'horizontal' : 'vertical'} className={`flex ${compact ? 'w-full gap-1' : 'flex-col gap-2'}`}>
             {TABS.map(([name, icon]) => (
               <button key={name} type="button" role="tab" aria-selected={tab === name} onClick={() => go(name)}
-                className={`flex h-11 items-center gap-2.5 rounded-full px-4 text-[15px] font-medium whitespace-nowrap transition-colors ${tab === name ? 'bg-cyan' : 'hover:bg-white/70'}`}>
-                <Icon name={icon} /> {name}
-                {name === 'Lists' && saved.length > 0 && <span className="ml-auto rounded-full bg-navy px-2 text-xs leading-5 text-white">{saved.length}</span>}
+                className={`relative flex h-11 items-center rounded-full font-medium ${compact ? 'flex-1 justify-center gap-1 px-1 text-[13px] sm:text-[15px]' : 'gap-2.5 px-4 text-[15px]'} whitespace-nowrap transition-colors ${tab === name ? 'bg-cyan' : 'hover:bg-white/70'}`}>
+                <Icon name={icon} size={compact ? 16 : 20} className={compact ? 'max-[360px]:hidden' : ''} /> {name}
+                {name === 'Lists' && saved.length > 0 && <span className={`rounded-full bg-navy text-white ${compact ? 'absolute -top-1 right-1 px-1.5 text-[10px] leading-4' : 'ml-auto px-2 text-xs leading-5'}`}>{saved.length}</span>}
               </button>
             ))}
           </div>

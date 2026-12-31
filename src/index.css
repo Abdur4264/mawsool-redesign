@@ -66,6 +66,11 @@
 }
 .hero-bg { animation: sweep 1.5s cubic-bezier(0.45, 0, 0.2, 1) backwards; }
 
+@media (max-width: 1023px) {
+  /* On small screens the dashboard's height changes with each tab. Fixed distances keep the color the same on all of them. */
+  .hero-bg { background: linear-gradient(180deg, #fff 160px, #aeedfa 640px, #aeedfa calc(100% - 260px), #fff); }
+}
+
 /* Loading screen: each step is `duration easing start` */
 .loader { animation: loader-lift 1.15s cubic-bezier(0.6, 0, 0.3, 1) 1.6s forwards; }
 .page-up { animation: page-up 1.15s cubic-bezier(0.6, 0, 0.3, 1) 1.6s backwards; } /* the real page follows the sheet up */

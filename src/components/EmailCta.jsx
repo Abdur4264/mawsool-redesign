@@ -21,10 +21,11 @@ export default function EmailCta() {
         <input type="email" autoComplete="email" aria-label="Work email" aria-invalid={state === 'error'} aria-describedby="email-msg" placeholder="Enter your work email" value={email}
           onChange={(e) => { setEmail(e.target.value); setState('idle') }}
           className="cta-fade ml-2.5 h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-ink/70" />
-        <button type="submit" {...splashEvents} className={`${splashClass} cta-button flex h-[52px] shrink-0 items-center justify-end gap-3.5 pr-1.5 pl-4 max-[400px]:pr-4 sm:pl-6`}>
+        <button type="submit" {...splashEvents} className={`${splashClass} cta-button flex h-[52px] shrink-0 items-center justify-end gap-3.5 pr-1.5 pl-6 max-sm:w-[52px] max-sm:justify-center max-sm:p-0`}>
           <Splash />
-          <span className="cta-fade whitespace-nowrap max-[400px]:text-sm">Sign up for free</span>
-          <span className="cta-circle relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-white transition-colors duration-500 group-hover:bg-brand max-[400px]:-ml-3.5 max-[400px]:w-0 max-[400px]:bg-transparent">
+          {/* Phones show only the arrow; the label stays for screen readers */}
+          <span className="cta-fade whitespace-nowrap max-sm:sr-only">Sign up for free</span>
+          <span className="cta-circle relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-white transition-colors duration-500 group-hover:bg-brand max-sm:bg-brand">
             <Icon name="arrow-up-right" className="transition-transform duration-300 group-hover:translate-x-7 group-hover:-translate-y-7" />
             <Icon name="arrow-up-right" className="absolute -translate-x-7 translate-y-7 transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
           </span>
