@@ -38,7 +38,7 @@ function Control({ filter: f, value, onChange, onApply }) {
 function FilterRow({ filter: f, value, open, onToggle, onChange, onApply }) {
   const n = Array.isArray(value) ? value.length : 1
   return (
-    <div className={`shrink-0 rounded-xl border bg-panel transition-colors ${open ? 'border-cyan' : 'border-line hover:border-cyan/60'}`}>
+    <div className={`shrink-0 rounded-xl border bg-white transition-colors ${open ? 'border-cyan' : 'border-line hover:border-cyan/60'}`}>
       <button type="button" aria-expanded={open} onClick={onToggle} className="flex h-[46px] w-full items-center gap-3 pr-3.5 pl-2.5 text-left text-sm">
         <span className="grid size-8 place-items-center rounded-full bg-ice"><Icon name={f.icon} size={16} /></span>
         <span className="flex flex-1 items-center gap-1.5">{f.label}{f.help && <span title={f.help} className="text-muted"><Icon name="help" size={16} /></span>}</span>
@@ -106,7 +106,7 @@ export default function FiltersPanel({ compact, draft, setDraft, onApply, onClea
         <div className="flex gap-2">
           {aiButton}
           <button type="button" aria-label={n ? `Filters, ${n} set` : 'Filters'} aria-expanded={show} onClick={() => { setShow(!show); setAsk(false) }}
-            className={`relative grid size-[46px] shrink-0 place-items-center rounded-xl border transition-colors ${show ? 'border-navy bg-navy text-white' : 'border-line bg-ice'}`}>
+            className={`relative grid size-[46px] shrink-0 place-items-center rounded-xl border bg-white transition-colors ${show ? 'border-navy' : 'border-line'}`}>
             <Icon name="filter" size={20} />
             {n > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-[18px] rounded-full bg-navy px-1 text-center text-[11px] leading-[18px] text-white ring-2 ring-white">{n}</span>}
           </button>
