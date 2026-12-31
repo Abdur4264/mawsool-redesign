@@ -59,7 +59,7 @@ export default function Dashboard({ compact }) {
           <div role="tablist" aria-label="Dashboard" aria-orientation={compact ? 'horizontal' : 'vertical'} className={`flex ${compact ? 'w-full gap-1' : 'flex-col gap-2'}`}>
             {TABS.map(([name, icon]) => (
               <button key={name} type="button" role="tab" aria-selected={tab === name} onClick={() => go(name)}
-                className={`relative flex h-11 items-center rounded-full font-medium ${compact ? 'flex-1 justify-center gap-1 px-1 text-[13px] sm:text-[15px]' : 'gap-2.5 px-4 text-[15px]'} whitespace-nowrap transition-colors ${tab === name ? 'bg-cyan' : 'hover:bg-white/70'}`}>
+                className={`relative flex h-11 items-center rounded-full font-medium ${compact ? 'flex-1 justify-center gap-1 px-1 text-[13px] sm:text-[15px]' : 'gap-2.5 px-4 text-[15px]'} whitespace-nowrap transition-colors ${tab === name ? 'bg-white' : 'hover:bg-white/45'}`}>
                 <Icon name={icon} size={compact ? 16 : 20} className={compact ? 'max-[360px]:hidden' : ''} /> {name}
                 {name === 'Lists' && saved.length > 0 && <span className={`rounded-full bg-navy text-white ${compact ? 'absolute -top-1 right-1 px-1.5 text-[10px] leading-4' : 'ml-auto px-2 text-xs leading-5'}`}>{saved.length}</span>}
               </button>
