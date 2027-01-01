@@ -98,8 +98,8 @@ export default function Dashboard({ compact }) {
           {tab === 'Setting' && <SettingsView settings={settings} setSettings={setSettings} />}
         </div>
         <footer className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-xs text-muted">
-          <span className="font-medium text-dash">Copyright © 2025 Mawsool</span>
-          {['Privacy Policy', 'Term and conditions', 'Contact', 'Linkedin'].map((l) => (
+          <span className="font-medium text-dash">Copyright © 2026 Mawsool</span>
+          {['Privacy Policy', 'Terms and conditions', 'Contact', 'Linkedin'].map((l) => (
             <button key={l} type="button" onClick={() => notify(`Demo only: link “${l}” to the real page`)} className="hover:text-dash hover:underline">{l}</button>
           ))}
         </footer>

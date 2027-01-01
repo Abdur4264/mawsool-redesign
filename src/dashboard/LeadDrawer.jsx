@@ -2,7 +2,7 @@ import Icon from '../components/Icon.jsx'
 
 export default function LeadDrawer({ lead, saved, onSave, onClose, compact }) {
   const facts = [
-    ['Company', lead.company], ['Industry', lead.industry], ['Location', lead.country], ['Employees', lead.employees],
+    ['Company', lead.company], ['Industry', lead.industry], ['Location', lead.location], ['Employees', lead.employees],
     ['Seniority', lead.seniority], ['Years in position', lead.yearsPosition], ['Years at company', lead.yearsCompany],
     ['Total experience', `${lead.yearsTotal} years`], ['University', lead.university],
   ]

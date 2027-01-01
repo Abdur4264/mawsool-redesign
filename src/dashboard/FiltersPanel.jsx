@@ -50,7 +50,7 @@ function FilterRow({ filter: f, value, open, onToggle, onChange, onApply }) {
   )
 }
 
-const EXAMPLES = ['Designers in Michigan', 'Automotive, over 100 employees']
+const EXAMPLES = ['Sales managers in Riyadh', 'Logistics, over 100 employees']
 
 export default function FiltersPanel({ compact, draft, setDraft, onApply, onClear, onAsk, dirty }) {
   const [open, setOpen] = useState(null)
@@ -78,7 +78,7 @@ export default function FiltersPanel({ compact, draft, setDraft, onApply, onClea
   const askForm = ask && (
     <form onSubmit={(e) => { e.preventDefault(); send(text) }} className={`animate-pop z-20 rounded-2xl border border-line bg-white p-3 shadow-xl ${compact ? '' : 'absolute inset-x-0 bottom-[108px]'}`}>
       <label htmlFor="ai-query" className="text-[13px] font-medium">Describe the leads you want</label>
-      <input id="ai-query" autoFocus value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setAsk(false) } }} placeholder="e.g. Designers in Illinois" className={`${field} mt-2`} />
+      <input id="ai-query" autoFocus value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setAsk(false) } }} placeholder="e.g. Marketing directors in Riyadh" className={`${field} mt-2`} />
       <div className="mt-2 flex flex-wrap gap-1.5">
         {EXAMPLES.map((x) => <button key={x} type="button" onClick={() => { setText(x); send(x) }} className="rounded-full bg-ice px-2.5 py-1 text-xs hover:bg-cyan">{x}</button>)}
       </div>

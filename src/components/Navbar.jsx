@@ -71,6 +71,9 @@ const DemoButton = ({ className = '' }) => (
   </a>
 )
 
+// Language switch, as on Mawsool's own site. Point it at the Arabic page.
+const ARABIC = { href: '#', lang: 'ar', dir: 'rtl', 'aria-label': 'العربية, switch to Arabic' }
+
 export default function Navbar() {
   const [open, setOpen] = useState(null) // which dropdown is open
   const [mobile, setMobile] = useState(false)
@@ -122,6 +125,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-[34px] lg:flex">
+          <a {...ARABIC} className="py-2 focus-visible:outline-none"><span className="grow-line">العربية</span></a>
           <a href="#" className="py-2 focus-visible:outline-none"><span className="grow-line">Login</span></a>
           <DemoButton />
         </div>
@@ -149,6 +153,7 @@ export default function Navbar() {
               <a key={n.label} href={n.href} onClick={closeAll} className="block rounded-xl p-3 font-medium hover:bg-brand/20 focus-visible:bg-brand/20 focus-visible:outline-none">{n.label}</a>
             ),
           )}
+          <a {...ARABIC} dir="ltr" onClick={closeAll} className="block rounded-xl p-3 font-medium hover:bg-brand/20 focus-visible:bg-brand/20 focus-visible:outline-none">العربية</a>
           <a href="#" onClick={closeAll} className="block rounded-xl p-3 font-medium hover:bg-brand/20 focus-visible:bg-brand/20 focus-visible:outline-none">Login</a>
           <DemoButton className="mt-2 w-full" />
         </nav>

@@ -10,7 +10,8 @@ const GRID = { gridTemplateColumns: COLS.map(([, , w]) => `${w}fr`).join(' ') }
 
 export default function ResultsTable({ compact, leads, filtered, loading, saved, activeId, onOpen, onClear }) {
   const [sort, setSort] = useState(null) // { col, dir }
-  const [size, setSize] = useState(17)
+  const [picked, setPicked] = useState(null) // rows per page, once the visitor chooses
+  const size = picked ?? (compact ? 5 : 17) // phones start short
   const [page, setPage] = useState(0)
 
   useEffect(() => setPage(0), [leads.length, size, sort])
@@ -27,10 +28,10 @@ export default function ResultsTable({ compact, leads, filtered, loading, saved,
   const pager = 'grid size-7 place-items-center rounded-lg bg-[#e9eaeb] transition-colors enabled:hover:bg-cyan disabled:opacity-40'
 
   return (
-    <div className={`flex min-w-0 flex-1 flex-col rounded-2xl border border-line bg-panel px-4 pt-4 pb-3 ${compact ? 'min-h-[420px]' : ''}`}>
+    <div className={`flex min-w-0 flex-1 flex-col rounded-2xl border border-line bg-panel px-4 pt-4 pb-3 ${compact ? 'min-h-[372px]' : ''}`}>
       <div className="flex items-center gap-3">
         <span className="rounded-lg border border-line bg-white px-3.5 py-2 text-[13px] leading-[15px]">
-          Total Results: <b className="font-medium">{filtered ? leads.length : TOTAL_CONTACTS}</b>
+          Total Results: <b className="font-medium">{(filtered ? leads.length : TOTAL_CONTACTS).toLocaleString('en-US')}</b>
         </span>
         {filtered && <button type="button" onClick={onClear} className="text-[13px] text-[#0072a3] hover:underline">Clear filters</button>}
       </div>
@@ -48,7 +49,7 @@ export default function ResultsTable({ compact, leads, filtered, loading, saved,
             ))}
           </div>
 
-          {loading && Array.from({ length: 10 }, (_, i) => (
+          {loading && Array.from({ length: Math.min(size, 10) }, (_, i) => (
             <div key={i} style={GRID} className="grid h-[45px] items-center border-b border-line">
               {COLS.map(([, l]) => <span key={l} className="h-3 w-3/4 animate-pulse rounded bg-line" />)}
             </div>
@@ -78,7 +79,7 @@ export default function ResultsTable({ compact, leads, filtered, loading, saved,
       <div className="flex items-center gap-2.5 pt-3 text-[13px]">
         <label htmlFor="page-size">Showing</label>
         <span className="relative">
-          <select id="page-size" value={size} onChange={(e) => setSize(+e.target.value)} className="h-7 cursor-pointer appearance-none rounded-lg bg-[#e9eaeb] pr-7 pl-3 font-medium transition-colors hover:bg-cyan">
+          <select id="page-size" value={size} onChange={(e) => setPicked(+e.target.value)} className="h-7 cursor-pointer appearance-none rounded-lg bg-[#e9eaeb] pr-7 pl-3 font-medium transition-colors hover:bg-cyan">
             {[5, 12, 17].map((n) => <option key={n}>{n}</option>)}
           </select>
           <Icon name="chevron-down" size={14} className="pointer-events-none absolute top-[7px] right-2" />
